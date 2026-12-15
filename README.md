@@ -42,7 +42,7 @@ Key entities in `DoctorDepartmentData/Models/`:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/mahmoud20040/Clinic-Management-ASPNET-MVC.git
+   git clone https://github.com/mahmoud-m-anwer/Clinic-Management-ASPNET-MVC.git
    cd Clinic-Management-ASPNET-MVC/DoctorDepartmentData
    ```
 
