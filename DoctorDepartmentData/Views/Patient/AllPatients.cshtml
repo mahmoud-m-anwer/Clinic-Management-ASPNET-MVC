@@ -1,0 +1,68 @@
+﻿@model IEnumerable<DoctorDepartmentData.Models.Patient>
+
+<h1 class="mb-4">All Patients</h1>
+
+<div class="mb-3">
+    <a href="/Patient/AddPatient"
+       class="btn btn-primary btn-lg rounded-pill shadow">
+        + Insert Patient
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Disease</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.PatientID</td>
+
+                <td>@patient.Name</td>
+
+                <td>@patient.Age</td>
+
+                <td>@patient.Gender</td>
+
+                <td>@patient.Disease</td>
+
+                <td>
+
+                    <a href="/Patient/Details/@patient.PatientID"
+                       class="btn btn-success me-1">
+                        Details
+                    </a>
+
+                    <a href="/Patient/Edit/@patient.PatientID"
+                       class="btn btn-warning me-1">
+                        Edit
+                    </a>
+
+                    <a href="/Patient/DeletePatient/@patient.PatientID"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<a href="/Home/Index"
+   class="btn btn-info">
+    ← Back
+</a>

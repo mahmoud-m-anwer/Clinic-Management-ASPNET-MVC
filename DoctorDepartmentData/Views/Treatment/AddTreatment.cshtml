@@ -1,0 +1,96 @@
+﻿@model DoctorDepartmentData.Models.Treatment
+
+<h1 class="mb-4">Add Treatment</h1>
+
+<form method="post" action="/Treatment/SaveAdd">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Doctor
+                </label>
+
+                <select name="DoctorID"
+                        class="form-select">
+
+                    <option value="">
+                        Select Doctor
+                    </option>
+
+                    @foreach (var doctor in ViewBag.Doctors)
+                    {
+                        <option value="@doctor.DoctorID">
+                            @doctor.Name
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="DoctorID"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Patient
+                </label>
+
+                <select name="PatientID"
+                        class="form-select">
+
+                    <option value="">
+                        Select Patient
+                    </option>
+
+                    @foreach (var patient in ViewBag.Patients)
+                    {
+                        <option value="@patient.PatientID">
+                            @patient.Name
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="PatientID"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Diagnosis
+                </label>
+
+                <textarea name="Diagnosis"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter diagnosis"></textarea>
+
+                <span asp-validation-for="Diagnosis"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-success shadow-sm me-2">
+                     Insert
+                </button>
+
+                <a href="/Treatment/AllTreatments"
+                   class="btn btn-secondary shadow-sm">
+                    ← Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

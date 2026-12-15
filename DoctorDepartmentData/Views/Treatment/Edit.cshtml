@@ -1,0 +1,118 @@
+﻿@model DoctorDepartmentData.Models.Treatment
+
+<h1 class="mb-4">Edit Treatment</h1>
+
+<form method="post" action="/Treatment/SaveEdit">
+
+    <input type="hidden"
+           name="TreatmentID"
+           value="@Model.TreatmentID" />
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Doctor
+                </label>
+
+                <select name="DoctorID"
+                        class="form-select">
+
+                    <option value="">
+                        Select Doctor
+                    </option>
+
+                    @foreach (var doctor in ViewBag.Doctors)
+                    {
+                        if (doctor.DoctorID == Model.DoctorID)
+                        {
+                            <option value="@doctor.DoctorID" selected>
+                                @doctor.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@doctor.DoctorID">
+                                @doctor.Name
+                            </option>
+                        }
+                    }
+
+                </select>
+
+                <span asp-validation-for="DoctorID"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Patient
+                </label>
+
+                <select name="PatientID"
+                        class="form-select">
+
+                    <option value="">
+                        Select Patient
+                    </option>
+
+                    @foreach (var patient in ViewBag.Patients)
+                    {
+                        if (patient.PatientID == Model.PatientID)
+                        {
+                            <option value="@patient.PatientID" selected>
+                                @patient.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@patient.PatientID">
+                                @patient.Name
+                            </option>
+                        }
+                    }
+
+                </select>
+
+                <span asp-validation-for="PatientID"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Diagnosis
+                </label>
+
+                <textarea name="Diagnosis"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter diagnosis">@Model.Diagnosis</textarea>
+
+                <span asp-validation-for="Diagnosis"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-warning shadow-sm me-2">
+                     Edit
+                </button>
+
+                <a href="/Treatment/AllTreatments"
+                   class="btn btn-secondary shadow-sm">
+                    ← Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

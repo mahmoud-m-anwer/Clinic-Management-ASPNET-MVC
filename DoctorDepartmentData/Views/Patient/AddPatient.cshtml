@@ -1,0 +1,101 @@
+﻿@model DoctorDepartmentData.Models.Patient
+
+<h1 class="mb-4">Add Patient</h1>
+
+<form method="post" action="/Patient/SaveAdd">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Name
+                </label>
+
+                <input type="text"
+                       name="Name"
+                       class="form-control"
+                       placeholder="Enter patient name" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Age
+                </label>
+
+                <input type="number"
+                       name="Age"
+                       class="form-control"
+                       placeholder="Enter age" />
+
+                <span asp-validation-for="Age"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Gender
+                </label>
+
+                <select name="Gender"
+                        class="form-select">
+
+                    <option value="">
+                        Select Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Gender"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Disease
+                </label>
+
+                <input type="text"
+                       name="Disease"
+                       class="form-control"
+                       placeholder="Enter disease" />
+
+                <span asp-validation-for="Disease"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-success shadow-sm me-2">
+                     Insert
+                </button>
+
+                <a href="/Patient/AllPatients"
+                   class="btn btn-secondary shadow-sm">
+                    ← Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

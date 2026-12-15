@@ -1,0 +1,130 @@
+﻿@model DoctorDepartmentData.Models.Doctor
+
+<h1 class="mb-4">Add Doctor</h1>
+
+<form method="post" action="/Doctor/SaveAdd">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Name
+                </label>
+
+                <input type="text"
+                       name="Name"
+                       class="form-control"
+                       placeholder="Enter doctor name" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Age
+                </label>
+
+                <input type="number"
+                       name="Age"
+                       class="form-control"
+                       placeholder="Enter age" />
+
+                <span asp-validation-for="Age"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Email
+                </label>
+
+                <input type="email"
+                       name="Email"
+                       class="form-control"
+                       placeholder="Enter email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Phone
+                </label>
+
+                <input type="text"
+                       name="Phone"
+                       class="form-control"
+                       placeholder="Enter phone number" />
+
+                <span asp-validation-for="Phone"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Salary
+                </label>
+
+                <input type="number"
+                       name="Salary"
+                       class="form-control"
+                       placeholder="Enter salary" />
+
+                <span asp-validation-for="Salary"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Department
+                </label>
+
+                <select name="DepartmentID"
+                        class="form-select">
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    @foreach (var department in ViewBag.Depts)
+                    {
+                        <option value="@department.DepartmentID">
+                            @department.DepartmentName
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="DepartmentID"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-success shadow-sm me-2">
+                     Insert
+                </button>
+
+                <a href="/Doctor/AllDoctors"
+                   class="btn btn-secondary shadow-sm">
+                    ← Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<DoctorDepartmentData.Models.Doctor>
+
+<h1 class="mb-4">All Doctors</h1>
+
+<div class="mb-3">
+    <a href="/Doctor/AddDoctor"
+       class="btn btn-primary btn-lg rounded-pill shadow">
+        + Insert Doctor
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Doctor ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.DoctorID</td>
+
+                <td>@doctor.Name</td>
+
+                <td>@doctor.Age</td>
+
+                <td>@doctor.Email</td>
+
+                <td>@doctor.Phone</td>
+
+                <td>@doctor.Salary</td>
+
+                <td>@doctor.Department.DepartmentName</td>
+
+                <td>
+
+                    <a href="/Doctor/Details/@doctor.DoctorID"
+                       class="btn btn-success me-1">
+                        Details
+                    </a>
+
+                    <a href="/Doctor/Edit/@doctor.DoctorID"
+                       class="btn btn-warning me-1">
+                        Edit
+                    </a>
+
+                    <a href="/Doctor/DeleteDoctor/@doctor.DoctorID"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<a href="/Home/Index"
+   class="btn btn-info">
+    ← Back
+</a>

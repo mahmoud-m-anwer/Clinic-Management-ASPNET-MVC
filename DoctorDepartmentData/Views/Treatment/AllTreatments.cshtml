@@ -1,0 +1,68 @@
+﻿@model List<DoctorDepartmentData.Models.Treatment>
+
+<h1 class="mb-4">All Treatments</h1>
+
+<div class="mb-3">
+    <a href="/Treatment/AddTreatment"
+       class="btn btn-primary btn-lg rounded-pill shadow">
+        + Insert Treatment
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Diagnosis</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var treatment in Model)
+        {
+            <tr>
+                <td>@treatment.TreatmentID</td>
+
+                <td>
+                    @treatment.Doctor?.Name
+                </td>
+
+                <td>
+                    @treatment.Patient?.Name
+                </td>
+
+                <td>
+                    @treatment.Diagnosis
+                </td>
+
+                <td>
+                    <a href="/Treatment/Details/@treatment.TreatmentID"
+                       class="btn btn-info">
+                        Details
+                    </a>
+
+                    <a href="/Treatment/Edit/@treatment.TreatmentID"
+                       class="btn btn-warning">
+                        Edit
+                    </a>
+
+                    <a href="/Treatment/DeleteTreatment/@treatment.TreatmentID"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<a href="/Home/Index"
+   class="btn btn-info">
+    ← Back
+</a>

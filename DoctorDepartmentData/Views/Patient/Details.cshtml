@@ -1,0 +1,74 @@
+﻿@model DoctorDepartmentData.Models.Patient
+
+<h1 class="mb-4">Patient Details</h1>
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body p-4">
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-secondary">
+                Patient ID
+            </div>
+
+            <div class="col-md-9">
+                @Model.PatientID
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-secondary">
+                Name
+            </div>
+
+            <div class="col-md-9 fw-semibold">
+                @Model.Name
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-secondary">
+                Age
+            </div>
+
+            <div class="col-md-9">
+                @Model.Age
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-secondary">
+                Gender
+            </div>
+
+            <div class="col-md-9">
+                @Model.Gender
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-4">
+            <div class="col-md-3 fw-bold text-secondary">
+                Disease
+            </div>
+
+            <div class="col-md-9 fw-semibold">
+                @Model.Disease
+            </div>
+        </div>
+
+        <a href="/Patient/AllPatients"
+           class="btn btn-info shadow-sm">
+            ← Back
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,106 @@
+﻿@model DoctorDepartmentData.Models.Department
+
+<h1 class="mb-4">Edit Department</h1>
+
+<form method="post" action="/Department/SaveEdit">
+
+    <input type="hidden"
+           name="DepartmentID"
+           value="@Model.DepartmentID" />
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="mb-4">
+
+                <label class="form-label fw-bold">
+                    Department Name
+                </label>
+
+                <input type="text"
+                       name="DepartmentName"
+                       value="@Model.DepartmentName"
+                       class="form-control"
+                       placeholder="Enter department name" />
+
+                <span asp-validation-for="DepartmentName"
+                      class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label fw-bold">
+                    Description
+                </label>
+
+                <textarea name="Description"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter department description">@Model.Description</textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label fw-bold">
+                    Doctors
+                </label>
+
+                <div class="border rounded p-3"
+                     style="max-height: 150px; overflow-y: auto;">
+
+                    @foreach (var doctor in ViewBag.Doctors)
+                    {
+                        <div class="form-check mb-2">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="DoctorIDs"
+                                   value="@doctor.DoctorID"
+                                   id="doctor_@doctor.DoctorID" />
+
+                            <label class="form-check-label"
+                                   for="doctor_@doctor.DoctorID">
+                                @doctor.Name
+                            </label>
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="form-text">
+                    Select one or more doctors for this department.
+                </div>
+
+            </div>
+
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-warning shadow-sm me-2">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit
+                </button>
+
+                <a href="/Department/AllDepartments"
+                   class="btn btn-secondary shadow-sm">
+                    Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
