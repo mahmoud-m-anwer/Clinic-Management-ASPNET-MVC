@@ -1,5 +1,9 @@
 # Clinic Management System (ASP.NET Core MVC)
 
+<p align="center">
+  <img src="docs/clinic-doctors.jpg" alt="Clinic Management System Doctors View" width="760" />
+</p>
+
 A full-stack **ASP.NET Core MVC (.NET 10)** web application for managing clinic departments, doctors, patients, and treatments using **Entity Framework Core** and **SQL Server**.
 
 Built as part of the **ITI — Web Development using .NET (144 hrs)** training program.
